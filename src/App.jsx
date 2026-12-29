@@ -68,9 +68,13 @@ function Site() {
   );
 }
 
+// Vite's base path doubles as the router basename, so the site works both at
+// "/" and under a GitHub Pages project path such as "/fama-portfolio/".
+const basename = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "") || undefined;
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <SmoothScroll>
         <Site />
       </SmoothScroll>
