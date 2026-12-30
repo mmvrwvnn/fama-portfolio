@@ -114,9 +114,9 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="relative select-none overflow-hidden" aria-hidden="true">
+      <div className="band-navy relative select-none overflow-hidden" aria-hidden="true">
         <div className="shell">
-          <span className="block translate-y-[0.14em] text-[27vw] font-extrabold leading-[0.72] tracking-[-0.055em] text-paper/[0.06]">
+          <span className="block translate-y-[0.14em] text-[27vw] font-extrabold leading-[0.72] tracking-[-0.055em] text-paper/[0.07]">
             {brand.name}
           </span>
         </div>

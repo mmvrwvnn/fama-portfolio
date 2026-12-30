@@ -32,7 +32,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="section" onMouseMove={handleMove}>
+    <section id="services" className="band-navy section" onMouseMove={handleMove}>
       <div className="shell">
         <SectionHeading
           index={sectionNumbers.services}

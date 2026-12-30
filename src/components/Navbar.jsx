@@ -46,7 +46,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[50] transition-all duration-500 ${
           scrolled
-            ? "border-b border-paper/10 bg-ink/80 py-3 backdrop-blur-md"
+            ? "border-b border-ice/15 bg-navy/90 py-3 backdrop-blur-md"
             : "border-b border-transparent py-5"
         }`}
       >
@@ -124,7 +124,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[49] flex flex-col justify-between bg-ink px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-[49] flex flex-col justify-between bg-navy px-6 pb-10 pt-28 lg:hidden"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
