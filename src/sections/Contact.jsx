@@ -30,7 +30,7 @@ export default function Contact() {
               return (
                 <span className="block" key={line}>
                   {text}
-                  {isLast ? . : null}
+                  {isLast ? "." : null}
                 </span>
               );
             })}

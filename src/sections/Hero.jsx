@@ -99,9 +99,7 @@ export default function Hero({ started = true }) {
               <span className="mask" key={line}>
                 <motion.span variants={reduce ? undefined : maskLine} className="block">
                   {line}
-                  {index === lines.length - 1 && endsWithStop ? (
-                    .
-                  ) : null}
+                  {index === lines.length - 1 && endsWithStop ? "." : null}
                 </motion.span>
               </span>
             ))}
