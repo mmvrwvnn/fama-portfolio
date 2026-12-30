@@ -50,7 +50,7 @@ export default function BehindScenes() {
                         preload="metadata"
                         className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                       />
-                      <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-bone/20 bg-obsidian/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-bone/60 backdrop-blur-sm">
+                      <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-paper/20 bg-ink/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/60 backdrop-blur-sm">
                         Placeholder clip
                       </span>
                     </div>
@@ -62,7 +62,7 @@ export default function BehindScenes() {
                       label={item.video ? "Placeholder clip" : "Placeholder"}
                     />
                   )}
-                  <figcaption className="label-sm mt-3 text-bone/35">{item.caption}</figcaption>
+                  <figcaption className="label-sm mt-3 text-paper/35">{item.caption}</figcaption>
                 </figure>
               </Reveal>
             );
@@ -70,8 +70,8 @@ export default function BehindScenes() {
         </div>
 
         <Reveal className="mt-10 flex items-center gap-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-          <p className="label text-bone/35">
+          <span className="h-1.5 w-1.5 rounded-full bg-ice" />
+          <p className="label text-paper/35">
             Placeholder media — real stills and clips drop into public/images and
             public/videos
           </p>

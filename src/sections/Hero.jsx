@@ -66,7 +66,7 @@ export default function Hero({ started = true }) {
         />
       </motion.div>
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/35 to-obsidian" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/35 to-ink" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_20%_20%,transparent_0%,rgba(9,9,9,0.55)_100%)]" />
 
       <motion.div
@@ -80,10 +80,10 @@ export default function Hero({ started = true }) {
           transition={{ duration: 1, delay: 0.2, ease: EASE }}
         >
           <span className="flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-            <span className="label text-bone/70">{siteConfig.hero.eyebrow}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-ice" />
+            <span className="label text-paper/70">{siteConfig.hero.eyebrow}</span>
           </span>
-          <span className="label hidden text-bone/35 sm:block">
+          <span className="label hidden text-paper/35 sm:block">
             {siteConfig.media.hasRealShowreel ? "Showreel" : siteConfig.media.pendingNote}
           </span>
         </motion.div>
@@ -100,7 +100,7 @@ export default function Hero({ started = true }) {
                 <motion.span variants={reduce ? undefined : maskLine} className="block">
                   {line}
                   {index === lines.length - 1 && endsWithStop ? (
-                    <span className="text-acid">.</span>
+                    <span className="text-ice">.</span>
                   ) : null}
                 </motion.span>
               </span>
@@ -113,7 +113,7 @@ export default function Hero({ started = true }) {
             animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 1, delay: 0.85, ease: EASE }}
           >
-            <p className="max-w-md text-[1.02rem] leading-relaxed text-bone/70 md:text-[1.12rem]">
+            <p className="max-w-md text-[1.02rem] leading-relaxed text-paper/70 md:text-[1.12rem]">
               {siteConfig.hero.support}
             </p>
 
@@ -149,22 +149,22 @@ export default function Hero({ started = true }) {
             className="group flex items-center gap-3"
             aria-label="Scroll to selected work"
           >
-            <span className="relative block h-10 w-px overflow-hidden bg-bone/25">
+            <span className="relative block h-10 w-px overflow-hidden bg-paper/25">
               <motion.span
-                className="absolute inset-x-0 top-0 block h-4 bg-acid"
+                className="absolute inset-x-0 top-0 block h-4 bg-ice"
                 animate={reduce ? undefined : { y: ["-100%", "260%"] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
               />
             </span>
-            <span className="label text-bone/45 transition-colors group-hover:text-bone">
+            <span className="label text-paper/45 transition-colors group-hover:text-paper">
               Scroll
             </span>
           </button>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {siteConfig.hero.disciplines.map((item, index) => (
-              <span key={item} className="label-sm text-bone/35">
-                {index > 0 ? <span className="mr-5 text-bone/20">/</span> : null}
+              <span key={item} className="label-sm text-paper/35">
+                {index > 0 ? <span className="mr-5 text-paper/20">/</span> : null}
                 {item}
               </span>
             ))}

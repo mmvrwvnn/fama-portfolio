@@ -13,12 +13,13 @@ from PIL import Image, ImageDraw, ImageFilter
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "images")
 os.makedirs(OUT, exist_ok=True)
 
+# Navy + black identity: black base, navy structure, cool ice accent.
 BONE = (242, 240, 235)
-ACID = (214, 255, 63)
-COOL = (118, 138, 255)
-AMBER = (255, 168, 96)
-TEAL = (96, 196, 186)
-WARM = (235, 205, 170)
+ACID = (169, 198, 234)
+COOL = (143, 166, 196)
+AMBER = (74, 108, 158)
+TEAL = (110, 140, 175)
+WARM = (200, 216, 236)
 
 
 def blank(w, h):
@@ -114,12 +115,12 @@ def base_field(w, h, rng):
     xn, yn = x / w, y / h
     tilt = rng.uniform(-0.6, 0.6)
     v = np.clip(yn * 0.9 + (xn - 0.5) * tilt + 0.05, 0, 1)
-    top = np.array([7, 7, 8], np.float32)
-    bottom = np.array([20, 20, 22], np.float32)
-    if rng.random() < 0.4:
-        bottom = np.array([14, 16, 24], np.float32)
-    if rng.random() < 0.25:
-        bottom = np.array([24, 21, 16], np.float32)
+    top = np.array([6, 7, 10], np.float32)
+    bottom = np.array([14, 20, 32], np.float32)
+    if rng.random() < 0.5:
+        bottom = np.array([11, 18, 30], np.float32)
+    if rng.random() < 0.3:
+        bottom = np.array([16, 23, 37], np.float32)
     return top[None, None, :] + (bottom - top)[None, None, :] * v[:, :, None]
 
 
@@ -131,7 +132,7 @@ def grade(img, rng):
     """Film-ish curve: deep but not dead blacks, generous midtones."""
     x = np.clip(img / 255.0, 0, 1)
     x = np.power(x, 1.02) * 1.3
-    lift = np.array([3.0, 3.5, 4.0], np.float32)
+    lift = np.array([3.0, 4.0, 6.0], np.float32)
     img = x * 255.0 + lift[None, None, :]
     return img
 
@@ -146,9 +147,9 @@ def vignette(img, w, h, strength):
 def duotone(img, key):
     lum = (img[..., 0] * 0.2126 + img[..., 1] * 0.7152 + img[..., 2] * 0.0722) / 255.0
     lum = np.clip(lum, 0, 1)[..., None]
-    shadow = np.array([9, 9, 11], np.float32)
+    shadow = np.array([7, 9, 15], np.float32)
     mid = np.array(key, np.float32) * 0.42 + shadow * 0.58
-    high = np.array([250, 248, 243], np.float32)
+    high = np.array([242, 245, 250], np.float32)
     low = shadow + (mid - shadow) * (lum / 0.5)
     hi = mid + (high - mid) * ((lum - 0.5) / 0.5)
     return np.where(lum < 0.5, low, hi)
@@ -254,6 +255,13 @@ for i in range(1, 10):
     JOBS.append((f"work-0{i}-cover-placeholder.jpg", 1600, 1000, 100 + i))
     JOBS.append((f"work-0{i}-portrait-placeholder.jpg", 1200, 1500, 200 + i))
     JOBS.append((f"work-0{i}-detail-placeholder.jpg", 1600, 900, 300 + i))
+
+for i in range(1, 5):
+    JOBS.append((f"category-0{i}-placeholder.jpg", 1600, 1000, 400 + i))
+
+JOBS.append(("work-10-cover-placeholder.jpg", 1600, 1000, 110))
+JOBS.append(("work-10-portrait-placeholder.jpg", 1200, 1500, 210))
+JOBS.append(("work-10-detail-placeholder.jpg", 1600, 900, 310))
 
 JOBS += [
     ("hero-poster.jpg", 1920, 1080, 11, "beam"),

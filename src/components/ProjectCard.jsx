@@ -68,23 +68,23 @@ export default function ProjectCard({ project, index, layout = "wide", priority 
           />
         ) : null}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/5 to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-95" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/5 to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-95" />
 
         {project.isPlaceholder ? (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-bone/20 bg-obsidian/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-bone/65 backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-paper/20 bg-ink/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/65 backdrop-blur-sm">
             Placeholder project
           </span>
         ) : null}
 
         <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-4">
-          <span className="label text-bone/80">{project.category}</span>
-          <span className="label text-bone/55">{project.year}</span>
+          <span className="label text-paper/80">{project.category}</span>
+          <span className="label text-paper/55">{project.year}</span>
         </div>
       </div>
 
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
-          <h3 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] transition-colors duration-500 group-hover:text-acid md:text-[2rem]">
+          <h3 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] transition-colors duration-500 group-hover:text-ice md:text-[2rem]">
             {project.title}
           </h3>
           {layout === "wide" ? (
@@ -92,11 +92,11 @@ export default function ProjectCard({ project, index, layout = "wide", priority 
           ) : null}
         </div>
         <div className="flex shrink-0 items-center gap-3 pt-1">
-          <span className="label text-bone/30">{String(index + 1).padStart(2, "0")}</span>
+          <span className="label text-paper/30">{String(index + 1).padStart(2, "0")}</span>
           <ArrowUpRight
             size={18}
             strokeWidth={1.4}
-            className="text-bone/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-acid"
+            className="text-paper/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ice"
           />
         </div>
       </div>

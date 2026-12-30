@@ -34,7 +34,7 @@ export default function Media({
         }`}
       />
       {showLabel ? (
-        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-bone/20 bg-obsidian/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-bone/60 backdrop-blur-sm">
+        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-paper/20 bg-ink/55 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/60 backdrop-blur-sm">
           {label || "Placeholder"}
         </span>
       ) : null}

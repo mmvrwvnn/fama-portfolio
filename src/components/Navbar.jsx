@@ -46,7 +46,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[50] transition-all duration-500 ${
           scrolled
-            ? "border-b border-bone/10 bg-obsidian/80 py-3 backdrop-blur-md"
+            ? "border-b border-paper/10 bg-ink/80 py-3 backdrop-blur-md"
             : "border-b border-transparent py-5"
         }`}
       >
@@ -62,27 +62,38 @@ export default function Navbar() {
             <span className="text-[1.35rem] font-extrabold leading-none tracking-[-0.06em]">
               {siteConfig.brand.name}
             </span>
-            <span className="label-sm hidden text-bone/40 sm:block">
+            <span className="label-sm hidden text-paper/40 sm:block">
               {siteConfig.brand.descriptor}
             </span>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Sections">
-            {siteConfig.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(event) => go(event, item.href)}
-                className="group flex items-baseline gap-2"
-              >
-                <span className="label-sm text-bone/30 transition-colors group-hover:text-acid">
-                  {item.index}
-                </span>
-                <span className="label underline-sweep text-bone/75 transition-colors group-hover:text-bone">
-                  {item.label}
-                </span>
-              </a>
-            ))}
+            {siteConfig.nav.map((item) =>
+              item.to ? (
+                <Link key={item.href} to={item.to} className="group flex items-baseline gap-2">
+                  <span className="label-sm text-paper/30 transition-colors group-hover:text-ice">
+                    {item.index}
+                  </span>
+                  <span className="label underline-sweep text-paper/75 transition-colors group-hover:text-paper">
+                    {item.label}
+                  </span>
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(event) => go(event, item.href)}
+                  className="group flex items-baseline gap-2"
+                >
+                  <span className="label-sm text-paper/30 transition-colors group-hover:text-ice">
+                    {item.index}
+                  </span>
+                  <span className="label underline-sweep text-paper/75 transition-colors group-hover:text-paper">
+                    {item.label}
+                  </span>
+                </a>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-3">
@@ -99,7 +110,7 @@ export default function Navbar() {
             </div>
             <button
               type="button"
-              className="grid h-11 w-11 place-items-center rounded-full border border-bone/20 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border border-paper/20 lg:hidden"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -113,7 +124,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[49] flex flex-col justify-between bg-obsidian px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-[49] flex flex-col justify-between bg-ink px-6 pb-10 pt-28 lg:hidden"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -123,29 +134,37 @@ export default function Navbar() {
               {siteConfig.nav.map((item, index) => (
                 <motion.a
                   key={item.href}
-                  href={item.href}
-                  onClick={(event) => go(event, item.href)}
-                  className="flex items-baseline justify-between border-b border-bone/10 py-5"
+                  href={item.to || item.href}
+                  onClick={(event) => {
+                    if (item.to) {
+                      event.preventDefault();
+                      setOpen(false);
+                      navigate(item.to);
+                      return;
+                    }
+                    go(event, item.href);
+                  }}
+                  className="flex items-baseline justify-between border-b border-paper/10 py-5"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.06 * index + 0.1, duration: 0.5, ease: EASE }}
                 >
                   <span className="display-sm text-[2.6rem]">{item.label}</span>
-                  <span className="label text-bone/35">{item.index}</span>
+                  <span className="label text-paper/35">{item.index}</span>
                 </motion.a>
               ))}
             </nav>
 
             <div className="space-y-4">
               <div className="hairline" />
-              <p className="label text-bone/45">{siteConfig.brand.descriptor}</p>
+              <p className="label text-paper/45">{siteConfig.brand.descriptor}</p>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="block text-lg text-bone underline-sweep"
+                className="block text-lg text-paper underline-sweep"
               >
                 {siteConfig.contact.email}
               </a>
-              <p className="label-sm text-bone/30">{siteConfig.contact.location}</p>
+              <p className="label-sm text-paper/30">{siteConfig.contact.location}</p>
             </div>
           </motion.div>
         )}

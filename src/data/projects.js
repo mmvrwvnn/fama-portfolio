@@ -11,6 +11,7 @@
  *   slug         URL segment for /work/:slug
  *   title        project name
  *   category     one of the confirmed service names
+ *   categorySlug the group it belongs to, see src/data/categories.js
  *   year         string
  *   client       null until a client name is approved for publication
  *   summary      one line, used on cards and the detail header
@@ -26,6 +27,7 @@
 export const projects = [
   {
     slug: "placeholder-01",
+    categorySlug: "creative-design",
     title: "Northbound",
     category: "Branding",
     year: "2026",
@@ -50,6 +52,7 @@ export const projects = [
   },
   {
     slug: "placeholder-02",
+    categorySlug: "media-production",
     title: "Salt & Static",
     category: "Photography",
     year: "2026",
@@ -71,6 +74,7 @@ export const projects = [
   },
   {
     slug: "placeholder-03",
+    categorySlug: "media-production",
     title: "After Hours",
     category: "Videography",
     year: "2025",
@@ -95,6 +99,7 @@ export const projects = [
   },
   {
     slug: "placeholder-04",
+    categorySlug: "creative-design",
     title: "Paper Architecture",
     category: "Graphic Design",
     year: "2025",
@@ -116,6 +121,7 @@ export const projects = [
   },
   {
     slug: "placeholder-05",
+    categorySlug: "digital-marketing",
     title: "Field Notes",
     category: "Content Creation",
     year: "2025",
@@ -137,6 +143,7 @@ export const projects = [
   },
   {
     slug: "placeholder-06",
+    categorySlug: "media-production",
     title: "Slow Motion",
     category: "Event Coverage",
     year: "2025",
@@ -158,6 +165,7 @@ export const projects = [
   },
   {
     slug: "placeholder-07",
+    categorySlug: "digital-experiences",
     title: "Quiet Type",
     category: "Web Design",
     year: "2024",
@@ -179,6 +187,7 @@ export const projects = [
   },
   {
     slug: "placeholder-08",
+    categorySlug: "digital-marketing",
     title: "Signal Bloom",
     category: "Digital Marketing & Ads",
     year: "2024",
@@ -199,7 +208,30 @@ export const projects = [
     isPlaceholder: true,
   },
   {
+    slug: "placeholder-10",
+    title: "Meridian",
+    category: "Web Design",
+    categorySlug: "digital-experiences",
+    year: "2024",
+    client: null,
+    summary:
+      "A placeholder site build: one page, long scroll, type doing the work.",
+    description: [
+      "A second web entry, so the Digital Experiences category reads as a body of work rather than a single item.",
+      "Placeholder copy stands in for the real write-up. Swap the images and this object, no component changes.",
+    ],
+    cover: "images/work-10-cover-placeholder.jpg",
+    portrait: "images/work-10-portrait-placeholder.jpg",
+    detail: "images/work-10-detail-placeholder.jpg",
+    gallery: ["images/work-07-cover-placeholder.jpg", "images/work-10-portrait-placeholder.jpg"],
+    video: null,
+    previewVideo: null,
+    credits: [{ label: "Role", value: "Placeholder" }],
+    isPlaceholder: true,
+  },
+  {
     slug: "placeholder-09",
+    categorySlug: "digital-marketing",
     title: "Second Light",
     category: "Social Media Management",
     year: "2024",

@@ -32,7 +32,7 @@ export default function Studio() {
 
             <Reveal className="mt-12 flex items-center gap-4">
               <span className="hairline flex-1" />
-              <span className="label text-bone/40">{studio.positioning}</span>
+              <span className="label text-paper/40">{studio.positioning}</span>
             </Reveal>
           </div>
 
@@ -44,19 +44,19 @@ export default function Studio() {
                 ratio="4 / 5"
                 label="Placeholder"
               />
-              <p className="label-sm mt-3 text-bone/30">{studio.imageCaption}</p>
+              <p className="label-sm mt-3 text-paper/30">{studio.imageCaption}</p>
             </Reveal>
           </div>
         </div>
 
-        <div className="mt-16 grid gap-px overflow-hidden border-t border-bone/10 md:mt-24 md:grid-cols-3">
+        <div className="mt-16 grid gap-px overflow-hidden border-t border-paper/10 md:mt-24 md:grid-cols-3">
           {studio.principles.map((principle, index) => (
             <Reveal
               key={principle.title}
               delay={0.06 * index}
-              className="border-b border-bone/10 py-8 md:border-b-0 md:border-r md:pr-8 md:last:border-r-0 md:pl-8 md:first:pl-0"
+              className="border-b border-paper/10 py-8 md:border-b-0 md:border-r md:pr-8 md:last:border-r-0 md:pl-8 md:first:pl-0"
             >
-              <span className="label text-acid">{String(index + 1).padStart(2, "0")}</span>
+              <span className="label text-ice">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{principle.title}</h3>
               <p className="body-copy mt-2 max-w-xs text-[0.95rem]">{principle.body}</p>
             </Reveal>

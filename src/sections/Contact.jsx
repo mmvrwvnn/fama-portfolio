@@ -16,10 +16,10 @@ export default function Contact() {
 
         <Reveal className="flex flex-col gap-4 pt-5 md:flex-row md:items-baseline md:justify-between">
           <div className="flex items-baseline gap-4">
-            <span className="label text-bone/35">{sectionNumbers.contact}</span>
+            <span className="label text-paper/35">{sectionNumbers.contact}</span>
             <span className="label">Contact</span>
           </div>
-          <p className="label-sm max-w-sm text-bone/30 md:text-right">{contact.note}</p>
+          <p className="label-sm max-w-sm text-paper/30 md:text-right">{contact.note}</p>
         </Reveal>
 
         <Reveal delay={0.05}>
@@ -30,7 +30,7 @@ export default function Contact() {
               return (
                 <span className="block" key={line}>
                   {text}
-                  {isLast ? <span className="text-acid">.</span> : null}
+                  {isLast ? <span className="text-ice">.</span> : null}
                 </span>
               );
             })}
@@ -41,9 +41,9 @@ export default function Contact() {
           <p className="body-copy mt-8 max-w-md">{contact.support}</p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 border-t border-bone/10 pt-10 md:mt-24 md:grid-cols-12 md:gap-8">
+        <div className="mt-16 grid gap-10 border-t border-paper/10 pt-10 md:mt-24 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <p className="label text-bone/35">Email</p>
+            <p className="label text-paper/35">Email</p>
             <a
               href={`mailto:${contact.email}`}
               className="mt-3 inline-block text-[1.35rem] tracking-[-0.02em] underline-sweep md:text-[1.6rem]"
@@ -52,20 +52,20 @@ export default function Contact() {
               {contact.email}
             </a>
             {contact.emailPlaceholder ? (
-              <p className="label-sm mt-2 text-bone/25">Placeholder address</p>
+              <p className="label-sm mt-2 text-paper/25">Placeholder address</p>
             ) : null}
           </div>
 
           <div className="md:col-span-3">
-            <p className="label text-bone/35">Location</p>
-            <p className="mt-3 text-[1.05rem] text-bone/80">{contact.location}</p>
+            <p className="label text-paper/35">Location</p>
+            <p className="mt-3 text-[1.05rem] text-paper/80">{contact.location}</p>
             {contact.locationPlaceholder ? (
-              <p className="label-sm mt-2 text-bone/25">Unconfirmed</p>
+              <p className="label-sm mt-2 text-paper/25">Unconfirmed</p>
             ) : null}
           </div>
 
           <div className="md:col-span-4">
-            <p className="label text-bone/35">Elsewhere</p>
+            <p className="label text-paper/35">Elsewhere</p>
             <ul className="mt-3 space-y-2">
               {socialLinks.map((social) => (
                 <li key={social.label} className="flex items-baseline justify-between gap-4">
@@ -74,7 +74,7 @@ export default function Contact() {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex items-center gap-2 text-[1.05rem] text-bone/85 transition-colors hover:text-acid"
+                      className="group flex items-center gap-2 text-[1.05rem] text-paper/85 transition-colors hover:text-ice"
                     >
                       {social.label}
                       <ArrowUpRight
@@ -84,9 +84,9 @@ export default function Contact() {
                       />
                     </a>
                   ) : (
-                    <span className="text-[1.05rem] text-bone/55">{social.label}</span>
+                    <span className="text-[1.05rem] text-paper/55">{social.label}</span>
                   )}
-                  <span className="label-sm text-bone/25">
+                  <span className="label-sm text-paper/25">
                     {social.href ? social.handle : "link pending"}
                   </span>
                 </li>
@@ -95,13 +95,13 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-5 border-t border-bone/10 py-7 md:mt-20 md:flex-row md:items-center md:justify-between">
-          <p className="label-sm text-bone/30">{footer.copyright}</p>
-          <p className="label-sm max-w-md text-bone/25">{footer.notice}</p>
+        <div className="mt-14 flex flex-col gap-5 border-t border-paper/10 py-7 md:mt-20 md:flex-row md:items-center md:justify-between">
+          <p className="label-sm text-paper/30">{footer.copyright}</p>
+          <p className="label-sm max-w-md text-paper/25">{footer.notice}</p>
           <button
             type="button"
             onClick={() => scrollToTop(false)}
-            className="group flex items-center gap-2 label text-bone/45 transition-colors hover:text-acid"
+            className="group flex items-center gap-2 label text-paper/45 transition-colors hover:text-ice"
             data-cursor="hover"
           >
             Back to top
@@ -116,7 +116,7 @@ export default function Contact() {
 
       <div className="relative select-none overflow-hidden" aria-hidden="true">
         <div className="shell">
-          <span className="block translate-y-[0.14em] text-[27vw] font-extrabold leading-[0.72] tracking-[-0.055em] text-bone/[0.06]">
+          <span className="block translate-y-[0.14em] text-[27vw] font-extrabold leading-[0.72] tracking-[-0.055em] text-paper/[0.06]">
             {brand.name}
           </span>
         </div>

@@ -13,6 +13,8 @@ import Services from "./sections/Services";
 import BehindScenes from "./sections/BehindScenes";
 import Contact from "./sections/Contact";
 import ProjectDetails from "./pages/ProjectDetails";
+import WorkIndex from "./pages/WorkIndex";
+import CategoryPage from "./pages/CategoryPage";
 import { EASE } from "./lib/motion";
 import { scrollToTop } from "./lib/scroll";
 import useDocumentTitle from "./lib/useDocumentTitle";
@@ -40,7 +42,7 @@ function Site() {
   }, [location.pathname]);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-obsidian">
+    <div className="relative min-h-screen overflow-x-clip bg-ink">
       <Preloader onDone={() => setBooted(true)} />
       <ScrollProgress />
       <CustomCursor />
@@ -58,6 +60,8 @@ function Site() {
           >
             <Routes location={location}>
               <Route path="/" element={<Home started={booted} />} />
+              <Route path="/work" element={<WorkIndex />} />
+              <Route path="/work/category/:slug" element={<CategoryPage />} />
               <Route path="/work/:slug" element={<ProjectDetails />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

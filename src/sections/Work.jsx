@@ -1,24 +1,16 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { categories } from "../data/categories";
 import { projects } from "../data/projects";
 import { sectionNumbers } from "../data/siteConfig";
 import SectionHeading from "../components/SectionHeading";
-import ProjectCard from "../components/ProjectCard";
+import CategoryCard from "../components/CategoryCard";
 import Reveal from "../components/Reveal";
 
-// Editorial rhythm: wide and tall cards alternate so the grid never reads as a template.
-const LAYOUT = [
-  { className: "md:col-span-8", kind: "wide" },
-  { className: "md:col-span-4 md:mt-24", kind: "tall" },
-  { className: "md:col-span-5 md:col-start-2 md:mt-8", kind: "tall" },
-  { className: "md:col-span-7 md:mt-24", kind: "wide" },
-  { className: "md:col-span-4 md:mt-10", kind: "tall" },
-  { className: "md:col-span-8 md:mt-28", kind: "wide" },
-  { className: "md:col-span-7", kind: "wide" },
-  { className: "md:col-span-5 md:mt-20", kind: "tall" },
-  { className: "md:col-span-12 md:mt-24", kind: "wide" },
-];
-
+/**
+ * The homepage presents the four categories first; the projects live one level
+ * down, on /work/category/:slug and /work/:slug.
+ */
 export default function Work() {
   return (
     <section id="work" className="section">
@@ -26,34 +18,27 @@ export default function Work() {
         <SectionHeading
           index={sectionNumbers.work}
           label="Selected Work"
-          description="Demo entries with generated placeholder visuals. Each card is a real route: open one to see the case-study layout."
+          title="Four disciplines. Start with one."
+          description="Each category opens the projects inside it. Everything shown is placeholder work while the real portfolio is built."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-16 md:mt-20 md:grid-cols-12 md:gap-y-24">
-          {projects.map((project, index) => {
-            const layout = LAYOUT[index % LAYOUT.length];
-            return (
-              <Reveal key={project.slug} className={layout.className} amount={0.15}>
-                <ProjectCard
-                  project={project}
-                  index={index}
-                  layout={layout.kind}
-                  priority={index < 2}
-                />
-              </Reveal>
-            );
-          })}
+        <div className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
+          {categories.map((category, index) => (
+            <Reveal key={category.slug} delay={0.05 * index} amount={0.15}>
+              <CategoryCard category={category} priority={index < 2} />
+            </Reveal>
+          ))}
         </div>
 
-        <Reveal className="mt-20 flex flex-col gap-6 border-t border-bone/10 pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="label text-bone/35">
-            Placeholder projects — real work replaces them in src/data/projects.js
+        <Reveal className="mt-14 flex flex-col gap-6 border-t border-paper/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="label text-paper/35">
+            {projects.length} placeholder projects across {categories.length} categories
           </p>
           <Link
-            to={`/work/${projects[0].slug}`}
-            className="group inline-flex items-center gap-2 label text-bone/70 transition-colors hover:text-acid"
+            to="/work"
+            className="group inline-flex items-center gap-2 label text-paper/70 transition-colors hover:text-ice"
           >
-            Open a case study
+            All work
             <ArrowUpRight
               size={14}
               strokeWidth={1.6}

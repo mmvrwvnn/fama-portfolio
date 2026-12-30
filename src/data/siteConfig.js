@@ -15,7 +15,7 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "Work", href: "#work", index: "02" },
+    { label: "Work", href: "/work", to: "/work", index: "02" },
     { label: "Studio", href: "#studio", index: "03" },
     { label: "Services", href: "#services", index: "04" },
     { label: "Behind", href: "#behind", index: "05" },

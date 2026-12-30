@@ -44,19 +44,19 @@ export default function Services() {
           {services.map((service, index) => (
             <Reveal key={service.id} amount={0.2}>
               <div
-                className="group relative border-t border-bone/12 py-8 transition-colors duration-500 md:py-11"
+                className="group relative border-t border-paper/12 py-8 transition-colors duration-500 md:py-11"
                 onMouseEnter={() => canPreview.current && setActive(index)}
               >
                 <div className="grid gap-5 md:grid-cols-12 md:items-start md:gap-6">
-                  <span className="label text-bone/35 md:col-span-1">{service.id}</span>
+                  <span className="label text-paper/35 md:col-span-1">{service.id}</span>
 
-                  <h3 className="text-[1.65rem] font-semibold leading-[1.05] tracking-[-0.035em] transition-colors duration-500 group-hover:text-acid md:col-span-4 md:text-[2.1rem]">
+                  <h3 className="text-[1.65rem] font-semibold leading-[1.05] tracking-[-0.035em] transition-colors duration-500 group-hover:text-ice md:col-span-4 md:text-[2.1rem]">
                     {service.title}
                   </h3>
 
                   <ul className="flex flex-col gap-1.5 md:col-span-4">
                     {service.items.map((item) => (
-                      <li key={item} className="label text-bone/55">
+                      <li key={item} className="label text-paper/55">
                         {item}
                       </li>
                     ))}

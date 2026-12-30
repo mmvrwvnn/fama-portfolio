@@ -31,13 +31,17 @@
 }
 
 /* ── Design tokens ──────────────────────────────────────────────────────── */
-/* Temporary palette. The accent is one token: change --color-acid and the
+/* Temporary palette. The accent is one token: change --color-ice and the
    whole site follows. */
 @theme {
-  --color-obsidian: #090909;
-  --color-charcoal: #171717;
-  --color-bone: #f2f0eb;
-  --color-acid: #d6ff3f;
+  /* Base is black; navy carries the structure. The accent is a cool ice
+     derived from the navy family, not a warm or acid colour. */
+  --color-ink: #08080a;
+  --color-navy: #0e1b2e;
+  --color-navy-soft: #15243a;
+  --color-paper: #f2f0eb;
+  --color-steel: #8fa6c4;
+  --color-ice: #a9c6ea;
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -48,8 +52,8 @@
 /* ── Base ───────────────────────────────────────────────────────────────── */
 @layer base {
   html {
-    background-color: var(--color-obsidian);
-    color: var(--color-bone);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -63,12 +67,12 @@
   }
 
   ::selection {
-    background: var(--color-acid);
-    color: var(--color-obsidian);
+    background: var(--color-ice);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-acid);
+    outline: 1px solid var(--color-ice);
     outline-offset: 4px;
   }
 
@@ -87,12 +91,12 @@
   /* Firefox scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #333 var(--color-obsidian);
+    scrollbar-color: #1e2e45 var(--color-ink);
   }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--color-obsidian); }
-  ::-webkit-scrollbar-thumb { background: #2a2a2a; }
-  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb { background: #1e2e45; }
+  ::-webkit-scrollbar-thumb:hover { background: #2b405d; }
 }
 
 /* ── Type utilities ─────────────────────────────────────────────────────── */
@@ -137,7 +141,7 @@
 .body-copy {
   font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
   line-height: 1.65;
-  color: color-mix(in srgb, var(--color-bone) 66%, transparent);
+  color: color-mix(in srgb, var(--color-paper) 66%, transparent);
   font-weight: 400;
   text-wrap: pretty;
 }
@@ -163,7 +167,7 @@
 .hairline {
   height: 1px;
   width: 100%;
-  background: color-mix(in srgb, var(--color-bone) 14%, transparent);
+  background: color-mix(in srgb, var(--color-paper) 14%, transparent);
 }
 
 /* ── Film grain ─────────────────────────────────────────────────────────── */
@@ -193,7 +197,7 @@
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 50% 100%, #101012 0%, #090909 55%, #050505 100%);
+    radial-gradient(130% 100% at 50% 105%, #0d1a2c 0%, #0a0d14 55%, #060708 100%);
 }
 
 .hero-glow {
@@ -208,7 +212,7 @@
   height: 70vw;
   left: -12vw;
   top: 6vh;
-  background: radial-gradient(circle, rgba(214, 255, 63, 0.16) 0%, rgba(214, 255, 63, 0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(169, 198, 234, 0.15) 0%, rgba(169, 198, 234, 0.04) 45%, transparent 70%);
   animation: drift-a 26s ease-in-out infinite alternate;
 }
 
@@ -217,7 +221,7 @@
   height: 58vw;
   right: -10vw;
   bottom: -14vh;
-  background: radial-gradient(circle, rgba(242, 240, 235, 0.14) 0%, rgba(242, 240, 235, 0.03) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(143, 166, 196, 0.13) 0%, rgba(143, 166, 196, 0.03) 48%, transparent 72%);
   animation: drift-b 34s ease-in-out infinite alternate;
 }
 
@@ -226,7 +230,7 @@
   height: 34vw;
   left: 42%;
   top: 30%;
-  background: radial-gradient(circle, rgba(120, 140, 255, 0.10) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(38, 78, 138, 0.22) 0%, transparent 70%);
   animation: drift-c 42s ease-in-out infinite alternate;
 }
 
@@ -239,8 +243,8 @@
   background: linear-gradient(
     102deg,
     transparent 0%,
-    rgba(242, 240, 235, 0.055) 42%,
-    rgba(242, 240, 235, 0.02) 55%,
+    rgba(169, 198, 234, 0.07) 42%,
+    rgba(169, 198, 234, 0.025) 55%,
     transparent 78%
   );
   transform: rotate(9deg);
@@ -253,7 +257,7 @@
   inset-inline: 0;
   bottom: 0;
   height: 46%;
-  background: linear-gradient(to top, rgba(9, 9, 9, 0.92), transparent);
+  background: linear-gradient(to top, rgba(6, 8, 11, 0.94), transparent);
 }
 
 @keyframes drift-a {
@@ -314,8 +318,8 @@
   gap: 0.75rem;
   padding: 1rem 1.75rem;
   border-radius: 999px;
-  background: var(--color-bone);
-  color: var(--color-obsidian);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
@@ -323,7 +327,7 @@
   transition: background-color 0.4s var(--ease-cinematic), color 0.4s var(--ease-cinematic);
 }
 .btn-primary:hover {
-  background: var(--color-acid);
+  background: var(--color-ice);
 }
 
 .btn-ghost {
@@ -332,8 +336,8 @@
   gap: 0.75rem;
   padding: 1rem 1.75rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-bone) 26%, transparent);
-  color: var(--color-bone);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 26%, transparent);
+  color: var(--color-paper);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
@@ -341,8 +345,9 @@
   transition: border-color 0.4s var(--ease-cinematic), color 0.4s var(--ease-cinematic);
 }
 .btn-ghost:hover {
-  border-color: var(--color-acid);
-  color: var(--color-acid);
+  border-color: var(--color-ice);
+  color: var(--color-ice);
+  background: color-mix(in srgb, var(--color-navy) 70%, transparent);
 }
 
 /* ── Custom cursor ──────────────────────────────────────────────────────── */
@@ -365,7 +370,7 @@
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1px solid color-mix(in srgb, var(--color-bone) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent);
   transition: width 0.35s var(--ease-cinematic), height 0.35s var(--ease-cinematic),
     margin 0.35s var(--ease-cinematic), background-color 0.35s var(--ease-cinematic),
     border-color 0.35s var(--ease-cinematic);
@@ -374,14 +379,14 @@
   width: 76px;
   height: 76px;
   margin: -38px 0 0 -38px;
-  background: color-mix(in srgb, var(--color-acid) 92%, transparent);
+  background: color-mix(in srgb, var(--color-ice) 92%, transparent);
   border-color: transparent;
 }
 .cursor-dot {
   width: 5px;
   height: 5px;
   margin: -2.5px 0 0 -2.5px;
-  background: var(--color-bone);
+  background: var(--color-paper);
 }
 .cursor-label {
   position: absolute;
@@ -392,7 +397,7 @@
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-obsidian);
+  color: var(--color-ink);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -413,7 +418,7 @@
 .media-frame {
   position: relative;
   overflow: hidden;
-  background: var(--color-charcoal);
+  background: var(--color-navy-soft);
 }
 .media-frame img,
 .media-frame video {
@@ -426,7 +431,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(214, 255, 63, 0.08), transparent 45%);
+  background: linear-gradient(160deg, rgba(169, 198, 234, 0.11), transparent 45%);
   opacity: 0;
   transition: opacity 0.7s var(--ease-cinematic);
   pointer-events: none;
@@ -439,8 +444,25 @@
 .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 120% at 50% 40%, transparent 45%, rgba(9, 9, 9, 0.85) 100%);
+  background: radial-gradient(120% 120% at 50% 40%, transparent 45%, rgba(6, 8, 11, 0.85) 100%);
   pointer-events: none;
+}
+
+/* Navy structural band: flat colour, hairline edges, no gradient. */
+.band-navy {
+  background: var(--color-navy);
+  border-block: 1px solid color-mix(in srgb, var(--color-ice) 14%, transparent);
+}
+
+.panel-navy {
+  background: var(--color-navy);
+  border: 1px solid color-mix(in srgb, var(--color-ice) 12%, transparent);
+  transition: border-color 0.5s var(--ease-cinematic), background-color 0.5s var(--ease-cinematic);
+}
+.group:hover .panel-navy,
+.panel-navy:hover {
+  background: var(--color-navy-soft);
+  border-color: color-mix(in srgb, var(--color-ice) 34%, transparent);
 }
 
 .edge-fade-x {

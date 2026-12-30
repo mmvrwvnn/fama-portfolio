@@ -48,7 +48,7 @@ export default function Preloader({ onDone }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[80] flex flex-col justify-between bg-obsidian px-6 py-6 md:px-10 md:py-8"
+      className="fixed inset-0 z-[80] flex flex-col justify-between bg-ink px-6 py-6 md:px-10 md:py-8"
       initial={{ y: 0 }}
       animate={leaving ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 1, ease: EASE }}
@@ -63,8 +63,8 @@ export default function Preloader({ onDone }) {
       aria-hidden={leaving}
     >
       <div className="flex items-center justify-between">
-        <span className="label text-bone/50">{siteConfig.brand.descriptor}</span>
-        <span className="label text-bone/50">Placeholder build</span>
+        <span className="label text-paper/50">{siteConfig.brand.descriptor}</span>
+        <span className="label text-paper/50">Placeholder build</span>
       </div>
 
       <div className="flex items-end justify-between gap-6">
@@ -78,14 +78,14 @@ export default function Preloader({ onDone }) {
             {siteConfig.brand.name}
           </motion.span>
         </div>
-        <span className="label mb-2 tabular-nums text-bone/70">
+        <span className="label mb-2 tabular-nums text-paper/70">
           {String(count).padStart(3, "0")}
         </span>
       </div>
 
-      <div className="relative h-px w-full bg-bone/15">
+      <div className="relative h-px w-full bg-paper/15">
         <motion.span
-          className="absolute inset-y-0 left-0 block bg-acid"
+          className="absolute inset-y-0 left-0 block bg-ice"
           initial={{ width: "0%" }}
           animate={{ width: `${count}%` }}
           transition={{ ease: "linear", duration: 0.2 }}
