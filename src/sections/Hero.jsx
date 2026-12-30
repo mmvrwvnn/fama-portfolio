@@ -100,7 +100,7 @@ export default function Hero({ started = true }) {
                 <motion.span variants={reduce ? undefined : maskLine} className="block">
                   {line}
                   {index === lines.length - 1 && endsWithStop ? (
-                    <span className="text-ice">.</span>
+                    .
                   ) : null}
                 </motion.span>
               </span>
